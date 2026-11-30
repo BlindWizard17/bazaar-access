@@ -10,14 +10,17 @@ using TheBazaar.AppFramework;
 using TheBazaar.Inputs;
 using TheBazaar.Inputs.Navigation;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 
 namespace BazaarAccess.Core;
 
 /// <summary>
 /// Developer test mode (config "Debug.TestMode"): runs commands written to BepInEx/BazaarAccess-commands.txt,
 /// one per line, so a session can be driven without a keyboard or controller. Every spoken line is logged as "SPEECH:".
-/// Commands: key &lt;AccessibleKey&gt; | nav &lt;NavCommand&gt; (game's controller navigation) | scheme &lt;InputScheme&gt; |
-/// click &lt;button GameObject name&gt; | escape | wait &lt;seconds&gt; | where.
+/// Commands: key &lt;AccessibleKey&gt; | realkey &lt;AccessibleKey&gt; | nav &lt;NavCommand&gt; (game's controller navigation) | scheme &lt;InputScheme&gt; |
+/// click &lt;button GameObject name&gt; | escape | wait &lt;seconds&gt; | where | capture &lt;type | All&gt; [max] | quit.
+/// The speech tests (tools/runtests.py) also create BepInEx/BazaarAccess-mute.txt so a run logs speech without saying it.
 /// </summary>
 public class TestCommandRunner : MonoBehaviour
 {
@@ -25,6 +28,10 @@ public class TestCommandRunner : MonoBehaviour
     private const float DefaultStepDelaySeconds = 0.3f; // lets the game process one command before the next
 
     private static readonly string CommandFile = Path.Combine(Paths.BepInExRootPath, "BazaarAccess-commands.txt");
+    private static readonly string MuteFile = Path.Combine(Paths.BepInExRootPath, "BazaarAccess-mute.txt");
+
+    /// <summary>Test mode with the mute file present: speech is logged but not sent to the screen reader.</summary>
+    public static bool MuteRequested => Plugin.TestMode.Value && File.Exists(MuteFile);
 
     private readonly Queue<string> _pending = new Queue<string>();
     private float _nextPoll;
@@ -76,6 +83,35 @@ public class TestCommandRunner : MonoBehaviour
         _running = false;
     }
 
+    private const float RealKeyHoldSeconds = 0.12f;
+
+    private static readonly Dictionary<AccessibleKey, Key> RealKeys = new Dictionary<AccessibleKey, Key>
+    {
+        { AccessibleKey.Confirm, Key.Enter },
+        { AccessibleKey.Back, Key.Backspace },
+        { AccessibleKey.Up, Key.UpArrow },
+        { AccessibleKey.Down, Key.DownArrow },
+        { AccessibleKey.Left, Key.LeftArrow },
+        { AccessibleKey.Right, Key.RightArrow },
+    };
+
+    // A real press: the key is down in the Input System for a moment (as when a player presses it), and the mod
+    // gets it the way its OnGUI would, after the game's update of the frame the key went down.
+    private static IEnumerator PressReal(Key physicalKey, AccessibleKey accessibleKey)
+    {
+        var keyboard = Keyboard.current;
+        if (keyboard == null)
+        {
+            Plugin.Logger.LogWarning("TEST: no keyboard device");
+            yield break;
+        }
+        InputSystem.QueueStateEvent(keyboard, new KeyboardState(physicalKey));
+        yield return null;
+        KeyboardNavigator.Dispatch(accessibleKey);
+        yield return new WaitForSecondsRealtime(RealKeyHoldSeconds);
+        InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+    }
+
     // Returns how long to wait before the next command.
     private static float Execute(string line)
     {
@@ -87,6 +123,16 @@ public class TestCommandRunner : MonoBehaviour
             case "key":
                 KeyboardNavigator.Dispatch((AccessibleKey)Enum.Parse(typeof(AccessibleKey), arg, true));
                 break;
+            case "realkey":
+                // Like 'key', but the game also sees the physical key go down and up (its own submit/navigation).
+                var accessibleKey = (AccessibleKey)Enum.Parse(typeof(AccessibleKey), arg, true);
+                if (!RealKeys.TryGetValue(accessibleKey, out var physicalKey))
+                {
+                    Plugin.Logger.LogWarning($"TEST: no physical key for {accessibleKey}");
+                    break;
+                }
+                Plugin.Instance.StartCoroutine(PressReal(physicalKey, accessibleKey));
+                return RealKeyHoldSeconds + DefaultStepDelaySeconds;
             case "nav":
                 var navigator = FindObjectOfType<GameplayNavigator>();
                 if (navigator == null) Plugin.Logger.LogInfo("TEST: no GameplayNavigator");
@@ -111,6 +157,14 @@ public class TestCommandRunner : MonoBehaviour
                 break;
             case "wait":
                 return float.Parse(arg, System.Globalization.CultureInfo.InvariantCulture);
+            case "capture":
+                // capture <collection type | All> [max]: saves the cosmetics' pictures for describing them (CollectibleCapture).
+                var captureArgs = arg.Split(' ');
+                CollectibleCapture.Run(captureArgs[0], captureArgs.Length > 1 ? int.Parse(captureArgs[1]) : int.MaxValue);
+                break;
+            case "quit":
+                Application.Quit();
+                break;
             case "where":
                 var focus = FindObjectOfType<GameplayNavigator>()?.CurrentFocus;
                 Plugin.Logger.LogInfo($"TEST: screen={AccessibilityMgr.GetCurrentScreen()?.GetType().Name}, ui={AccessibilityMgr.GetFocusedUI()?.GetType().Name}, gameFocus={focus?.GetType().Name}");

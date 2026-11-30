@@ -1,0 +1,61 @@
+SAY Main Menu
+--- key Confirm
+SAY Top Heroes
+--- key Down
+SAY Apprentice Merchant
+--- key Down
+SAY Select a Hero
+--- key Down
+SAY BlindWizard
+--- key Down
+SAY Top hero #: Vanessa, # players defeated
+--- key Down
+SAY Top hero #: Karnok, # players defeated
+--- key Down
+SAY Top hero #: Dooley, # players defeated
+--- key Down
+SAY Current Rank: Bronze V
+--- key Down
+SAY Rank Rewards
+--- key Down
+SAY Players Defeated
+--- key Down
+SAY Trophy Breakdown
+--- key Down
+SAY Games Played: #
+--- key Down
+SAY Hours Logged: #
+--- key Down
+SAY Total trophies: #
+--- key Down
+SAY Chests Earned: #
+--- key Down
+SAY Lifetime Trophies
+--- key Down
+SAY Diamond trophies: #
+--- key Down
+SAY Gold trophies: #
+--- key Down
+SAY Silver trophies: #
+--- key Down
+SAY Bronze trophies: #
+--- key Down
+SAY Legendaries Looted: #
+--- key Down
+SAY Gold Spent: #
+--- key Down
+SAY Damage Dealt: #
+--- key Down
+SAY Runs ended by your ghost: #
+--- key Down
+SAY Encounters Visited: #
+--- key Down
+SAY Players Defeated: #
+--- key Down
+SAY Monsters Defeated: #
+--- key Down
+SAY Items Sold: #
+--- key Down
+SAY Items Sold: #
+--- key Back
+SAY Main Menu

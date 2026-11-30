@@ -16,6 +16,7 @@ public class Plugin : BaseUnityPlugin
     internal static ConfigEntry<bool> UseBatchedCombatMode;
     internal static ConfigEntry<ControllerMode> ControllerMode;
     internal static ConfigEntry<bool> TestMode;
+    internal static ConfigEntry<bool> CosmeticDescriptions;
 
     private void Awake()
     {
@@ -37,12 +38,21 @@ public class Plugin : BaseUnityPlugin
             "Hybrid = in a run the game's own controller navigation is used and the mod reads the focus (View switches to the mod's navigation, hold RT for quick info); menus use the mod's navigation. KeyboardEmulation = the controller always drives the mod's navigation. GameOnly = the mod never handles the controller."
         );
 
+        CosmeticDescriptions = Config.Bind(
+            "Accessibility",
+            "CosmeticDescriptions",
+            true,
+            "True = the collection says what each cosmetic looks like after its name. The full description is on the I key either way."
+        );
+
         TestMode = Config.Bind(
             "Debug",
             "TestMode",
             false,
             "Developer testing: logs every spoken line and runs commands from BepInEx/BazaarAccess-commands.txt."
         );
+
+        TolkWrapper.Muted = TestCommandRunner.MuteRequested;
 
         // Load the mod's texts before anything can speak.
         Loc.Initialize();

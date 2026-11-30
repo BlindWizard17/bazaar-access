@@ -1,0 +1,6 @@
+# Research, not a test: every cosmetic of every type not captured yet.
+# Run after a game update to fetch the new ones: python tools/runtests.py tools/capture/all.txt
+waitfor "Main Menu" 180
+wait 5
+mod capture All
+waitfor "Capture (done|failed)" 7200

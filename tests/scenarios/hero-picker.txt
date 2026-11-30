@@ -1,0 +1,22 @@
+# Hero picker, opened a second time. Before 2026-11-30 the second opening
+# closed at once: the picker showed while the Enter that opened it was still
+# down, the game's own focus sat on the current hero, and the game "clicked"
+# it. realkey presses the real Enter so the game sees it, as a player's would.
+waitfor "Main Menu" 180
+# The play modes, hero and Ready options load a moment after the menu opens.
+wait 5
+search "^Hero:" Down 10
+realkey Confirm
+waitfor "exclude" 30
+wait 2
+realkey Back
+waitfor "Main Menu" 10
+note second opening
+search "^Hero:" Down 10
+realkey Confirm
+waitfor "exclude" 10
+wait 2
+# Still in the picker: Down reads the next hero, not a main menu option.
+key Down
+realkey Back
+waitfor "Main Menu" 10

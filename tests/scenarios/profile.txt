@@ -1,0 +1,22 @@
+# Player profile: every stat is read with its own label, top heroes and the
+# hero comparison name their hero. Before 2026-11-29 the labels and numbers
+# were out of step, and a top hero was read as a bare number.
+# Your stats change as you play, so numbers are written as #: the test checks
+# that each label comes with a number, not what the number is.
+numbers any
+waitfor "Main Menu" 180
+# The play modes, hero and Ready options load a moment after the menu opens.
+wait 5
+# The main menu changes with the game's state (a run in progress hides the
+# play modes, hero and Ready), so finding My Profile is left out of the record.
+record off
+search "Profile" Down 40
+record on
+key Confirm
+# The screen opens empty; once the stats load the mod re-reads it and says
+# its first line.
+waitfor "." 30
+wait 4
+readall Down
+key Back
+waitfor "Main Menu" 30

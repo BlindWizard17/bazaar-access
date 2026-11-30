@@ -1,0 +1,33 @@
+# Hero picker after visiting My Profile and Chests, the path that broke it in
+# play on 2026-11-30: from then on each opening closed at once and said
+# "Hero selected: Vanessa".
+numbers any
+waitfor "Main Menu" 180
+# The play modes, hero and Ready options load a moment after the menu opens.
+wait 5
+search "My Profile" Down 40
+realkey Confirm
+waitfor "." 30
+wait 4
+realkey Back
+waitfor "Main Menu" 30
+search "^Chests" Down 40
+realkey Confirm
+wait 8
+realkey Back
+waitfor "Main Menu" 30
+wait 2
+search "^Hero:" Down 40
+realkey Confirm
+waitfor "exclude" 30
+wait 2
+realkey Back
+waitfor "Main Menu" 10
+note second opening
+search "^Hero:" Down 40
+realkey Confirm
+waitfor "exclude" 10
+wait 2
+key Down
+realkey Back
+waitfor "Main Menu" 10

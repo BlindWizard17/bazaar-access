@@ -1,0 +1,22 @@
+# Collection: each cosmetic says what it looks like after its name, and I
+# reads the full description (descriptions/cosmetics.en-US.tsv). Which items
+# you own changes, so this one is checked by ear rather than kept as golden.
+waitfor "Main Menu" 180
+# The play modes, hero and Ready options load a moment after the menu opens.
+wait 5
+record off
+search "^Collection$" Down 40
+record on
+key Confirm
+waitfor "Hero Skins" 60
+wait 2
+key Down
+key Info
+key Down
+key Right
+key Down
+key Info
+key Right
+key Down
+key Info
+key Back

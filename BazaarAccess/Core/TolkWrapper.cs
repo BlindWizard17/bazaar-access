@@ -13,6 +13,9 @@ public static class TolkWrapper
     private static bool _isInitialized = false;
     private static bool _initFailed = false;
 
+    /// <summary>Speech is still logged, but not spoken (silent test runs).</summary>
+    public static bool Muted;
+
     // Global deduplication to prevent the same message being spoken twice rapidly
     private static string _lastSpokenText = "";
     private static float _lastSpokenTime = 0f;
@@ -74,6 +77,7 @@ public static class TolkWrapper
         _lastSpokenTime = currentTime;
 
         LogSpeech(text);
+        if (Muted) return;
 
         try
         {
@@ -103,6 +107,7 @@ public static class TolkWrapper
         _lastSpokenTime = Time.realtimeSinceStartup;
 
         LogSpeech(text);
+        if (Muted) return;
 
         try
         {

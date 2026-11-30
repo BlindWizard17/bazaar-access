@@ -1,0 +1,8 @@
+# Research, not a test: saves the pictures of every hero skin in the game
+# to BepInEx/BazaarAccess-captures/HeroSkins (with index.tsv) so their looks
+# can be described. Skins already captured are skipped.
+# Run: python tools/runtests.py tools/capture/heroskins.txt
+waitfor "Main Menu" 180
+wait 5
+mod capture HeroSkins
+waitfor "Capture (done|failed)" 3600

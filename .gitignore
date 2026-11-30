@@ -33,3 +33,4 @@ nul
 # Release builds (local only)
 releases/
 BazaarAccess release/
+tests/out/

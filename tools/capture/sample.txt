@@ -1,0 +1,6 @@
+# Research, not a test: up to five new cosmetics of every type, to check
+# each type's pictures come through. Run: python tools/runtests.py tools/capture/sample.txt
+waitfor "Main Menu" 180
+wait 5
+mod capture All 5
+waitfor "Capture (done|failed)" 1800
