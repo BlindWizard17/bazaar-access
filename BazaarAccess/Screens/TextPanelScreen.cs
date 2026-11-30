@@ -14,10 +14,13 @@ namespace BazaarAccess.Screens;
 public class TextPanelScreen : BaseScreen
 {
     private readonly string _title;
+    private readonly System.Func<Transform, PanelEntries> _entries;
 
-    public TextPanelScreen(Transform root, string title) : base(root)
+    /// <param name="entries">Optional: texts the panel's own reader already knows how to say (or to skip).</param>
+    public TextPanelScreen(Transform root, string title, System.Func<Transform, PanelEntries> entries = null) : base(root)
     {
         _title = title;
+        _entries = entries;
         Menu.Clear();
         BuildMenu();
     }
@@ -28,7 +31,7 @@ public class TextPanelScreen : BaseScreen
 
     protected override void BuildMenu()
     {
-        var lines = ReadLines(Root);
+        var lines = ReadLines(Root, _entries?.Invoke(Root));
         LineCount = lines.Count;
         foreach (var line in lines)
         {
@@ -54,7 +57,7 @@ public class TextPanelScreen : BaseScreen
         base.HandleInput(key);
     }
 
-    public static List<string> ReadLines(Transform root)
+    public static List<string> ReadLines(Transform root, PanelEntries entries = null)
     {
         var items = new List<TextItem>();
         var corners = new Vector3[4];
@@ -62,11 +65,27 @@ public class TextPanelScreen : BaseScreen
         foreach (var tmp in root.GetComponentsInChildren<TMP_Text>(false))
         {
             if (!tmp.isActiveAndEnabled) continue;
+            if (entries != null && entries.Skip.Contains(tmp)) continue;
             string text = TextHelper.CleanText(tmp.text);
             if (string.IsNullOrWhiteSpace(text)) continue;
 
+            // A known text is a whole line of its own, kept in its place on the screen.
+            string knownText = null;
+            bool known = entries != null && entries.Replace.TryGetValue(tmp, out knownText);
+            if (known) text = knownText;
             tmp.rectTransform.GetWorldCorners(corners); // 0 = bottom-left, 1 = top-left
-            items.Add(new TextItem { Y = (corners[0].y + corners[1].y) / 2f, X = corners[0].x, Text = text.Trim(), Group = tmp.transform.parent });
+            items.Add(new TextItem { Y = (corners[0].y + corners[1].y) / 2f, X = corners[0].x, Text = text.Trim(), Group = known ? tmp.transform : tmp.transform.parent });
+        }
+
+        // Lines with no text of their own on screen, placed where the thing they describe is.
+        if (entries != null)
+        {
+            foreach (var extra in entries.Extra)
+            {
+                if (extra.Anchor == null || !extra.Anchor.gameObject.activeInHierarchy || !(extra.Anchor is RectTransform rect)) continue;
+                rect.GetWorldCorners(corners);
+                items.Add(new TextItem { Y = (corners[0].y + corners[1].y) / 2f, X = corners[0].x, Text = extra.Text, Group = extra.Anchor });
+            }
         }
 
         // Texts sharing a container are one entry (a stat tile's value and label, a header and its value);
@@ -90,7 +109,7 @@ public class TextPanelScreen : BaseScreen
     private const float RowSnap = 10f;
 
     // "39", "10:35", "1,18K" (the game abbreviates thousands/millions with K/M/B).
-    private static bool IsNumber(string text)
+    public static bool IsNumber(string text)
     {
         string body = text.TrimEnd('K', 'M', 'B', 'k', 'm', 'b');
         return body.Any(char.IsDigit) && !body.Any(char.IsLetter);
@@ -101,5 +120,25 @@ public class TextPanelScreen : BaseScreen
         public float Y, X;
         public string Text;
         public Transform Group;
+    }
+}
+
+/// <summary>What a panel's own reader knows: texts to say differently (a value with its label) and texts to leave out.</summary>
+public class PanelEntries
+{
+    public readonly Dictionary<TMP_Text, string> Replace = new Dictionary<TMP_Text, string>();
+    public readonly HashSet<TMP_Text> Skip = new HashSet<TMP_Text>();
+    public readonly List<Line> Extra = new List<Line>();
+
+    public class Line
+    {
+        public readonly Transform Anchor;
+        public readonly string Text;
+
+        public Line(Transform anchor, string text)
+        {
+            Anchor = anchor;
+            Text = text;
+        }
     }
 }

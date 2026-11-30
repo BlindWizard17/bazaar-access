@@ -41,7 +41,7 @@ public static class ViewControllerPatch
         switch (viewName.ToLower())
         {
             case "career":
-                return new Screens.TextPanelScreen(root, Loc.T("patch.menu.player_profile"));
+                return new Screens.TextPanelScreen(root, Loc.T("patch.menu.player_profile"), Screens.ProfileCareerReader.Read);
 
             default:
                 Plugin.Logger.LogInfo($"Vista sin pantalla accesible: {viewName}");
