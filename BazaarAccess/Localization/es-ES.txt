@@ -270,6 +270,15 @@ nav.board.no_items = No hay objetos en el tablero
 nav.slot.position = Casilla {0} de {1}
 nav.slot.empty = vacía
 nav.slot.no_effect = sin efecto de casilla
+nav.look.nobody = No estás visitando a nadie
+nav.look.no_description = {0}, aún sin descripción
+looks.none = No tienes cosméticos equipados
+looks.default_skin = Aspecto por defecto de {0}
+looks.tab_intro.one = Aspecto, {0} objeto. {1}
+looks.tab_intro.other = Aspecto, {0} objetos. {1}
+looks.run_intro = Partes como {0}
+looks.run_intro_described = Partes como {0}. {1}
+looks.opponent = {0}: {1}
 
 # --- Navegación del oponente (EnemyNavigator.cs) ---
 nav.enemy.none = Sin oponente

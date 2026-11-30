@@ -17,6 +17,11 @@ public class Plugin : BaseUnityPlugin
     internal static ConfigEntry<ControllerMode> ControllerMode;
     internal static ConfigEntry<bool> TestMode;
     internal static ConfigEntry<bool> CosmeticDescriptions;
+    internal static ConfigEntry<Gameplay.DescriptionMode> ShopDescriptions;
+    internal static ConfigEntry<Gameplay.DescriptionMode> HeroMenuLooks;
+    internal static ConfigEntry<Gameplay.DescriptionMode> RunStartLook;
+    internal static ConfigEntry<Gameplay.DescriptionMode> BoardStashLooks;
+    internal static ConfigEntry<Gameplay.DescriptionMode> PvpOpponentLooks;
 
     private void Awake()
     {
@@ -43,6 +48,42 @@ public class Plugin : BaseUnityPlugin
             "CosmeticDescriptions",
             true,
             "True = the collection says what each cosmetic looks like after its name. The full description is on the I key either way."
+        );
+
+        ShopDescriptions = Config.Bind(
+            "Accessibility",
+            "ShopDescriptions",
+            Gameplay.DescriptionMode.Full,
+            "What is said about a merchant or event host when you arrive: Full = their name and a full description of how they look, Short = their name and a one-sentence look, Off = their name only. L reads the full description at any time."
+        );
+
+        // Moments that show off the cosmetics you chose (Gameplay/LoadoutLooks.cs).
+        HeroMenuLooks = Config.Bind(
+            "Accessibility",
+            "HeroMenuLooks",
+            Gameplay.DescriptionMode.Short,
+            "The Looks tab of the hero menu (V, then Right past Skills), listing your equipped cosmetics: Full or Short descriptions as you move through it, or Off for names only. Enter reads one in full either way."
+        );
+
+        RunStartLook = Config.Bind(
+            "Accessibility",
+            "RunStartLook",
+            Gameplay.DescriptionMode.Full,
+            "When a run starts, your hero is introduced in their skin: Full or Short description, or Off for the skin's name only."
+        );
+
+        BoardStashLooks = Config.Bind(
+            "Accessibility",
+            "BoardStashLooks",
+            Gameplay.DescriptionMode.Full,
+            "The first time each run you go to your board or open your stash, its cosmetic is described: Full, Short, or Off to say nothing."
+        );
+
+        PvpOpponentLooks = Config.Bind(
+            "Accessibility",
+            "PvpOpponentLooks",
+            Gameplay.DescriptionMode.Short,
+            "When a PvP fight starts, the opponent's hero skin and board are described: Full, Short, or Off to say nothing."
         );
 
         TestMode = Config.Bind(

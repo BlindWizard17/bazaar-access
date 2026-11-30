@@ -42,6 +42,7 @@ ITEM MANAGEMENT
   Shift+Left/Right   Reorder items on Board
   Ctrl+Left/Right    Scan the board slot by slot: what sits in each slot and its
                      slot effects (stove, freezer, music notes...)
+  L                  What the merchant or event host you are visiting looks like
 
 ACTION MENU (press Enter on board/stash item)
   Up/Down            Navigate options (Sell, Upgrade, Enchant, Move)
@@ -169,6 +170,31 @@ COLLECTION
   albums, written from the game's own art. Card skins have none yet.
 - To hear only names, set CosmeticDescriptions = false in
   BepInEx/config/BazaarAccess.cfg (the I key still works).
+
+
+SHOPS AND EVENTS
+----------------
+- Arriving at a merchant or an event says who it is and describes how they look.
+- L: hear the full description again at any time.
+- Reading an encounter's details while choosing where to go includes the
+  description too.
+- ShopDescriptions in BepInEx/config/BazaarAccess.cfg: Full (default), Short
+  (a one-sentence look) or Off (the name only).
+
+
+YOUR LOOKS IN A RUN
+-------------------
+The cosmetics you chose are shown off as you play:
+- Hero menu (V): Right past Stats and Skills is Looks, your equipped hero
+  skin, board, carpet, stash, bank, card back and album. Up/Down move through
+  them; Enter reads one in full.
+- Run start: your hero is introduced in their skin.
+- The first time each run you go to your board (B) or open your stash, its
+  cosmetic is described.
+- PvP: when the fight starts, your opponent's hero skin and board are described.
+Each has its own setting in BepInEx/config/BazaarAccess.cfg, Full, Short or Off:
+HeroMenuLooks (default Short), RunStartLook (Full), BoardStashLooks (Full) and
+PvpOpponentLooks (Short).
 
 
 FEATURES

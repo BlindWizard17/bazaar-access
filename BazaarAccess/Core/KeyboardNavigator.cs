@@ -176,6 +176,10 @@ public class KeyboardNavigator : MonoBehaviour
             case KeyCode.I:
                 return AccessibleKey.Info;
 
+            // What the merchant or event host looks like
+            case KeyCode.L:
+                return AccessibleKey.Look;
+
             // Inspect current selection
             case KeyCode.X:
                 return AccessibleKey.Inspect;

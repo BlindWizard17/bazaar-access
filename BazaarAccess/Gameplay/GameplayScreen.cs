@@ -70,6 +70,13 @@ public class GameplayScreen : IAccessibleScreen
             return;
         }
 
+        // L: the merchant's or event host's full description, in any gameplay state.
+        if (key == AccessibleKey.Look)
+        {
+            EncounterLook.SpeakFull();
+            return;
+        }
+
         // Ctrl+Left/Right scan the board slot by slot in every gameplay state (shop, combat, replay, recap).
         if (key == AccessibleKey.ScanSlotLeft || key == AccessibleKey.ScanSlotRight)
         {
@@ -455,6 +462,20 @@ public class GameplayScreen : IAccessibleScreen
         yield return new WaitForSeconds(0.1f);
         _navigator.Refresh();
 
+        // Arriving at a merchant or an event: who it is and how they look, before its items. The debounced state
+        // announcement (which also says it) is usually throttled away on arrival, so this is where it is heard.
+        if (stateChanged)
+        {
+            string visit = EncounterLook.ForArrival();
+            if (string.IsNullOrEmpty(visit) && EncounterLook.ArrivalPending)
+            {
+                // The game can record the new encounter a moment after the state changes.
+                yield return new WaitForSeconds(0.4f);
+                visit = EncounterLook.ForArrival();
+            }
+            if (!string.IsNullOrEmpty(visit)) TolkWrapper.Speak(visit);
+        }
+
         // Auto-focus si cambió el estado
         if (stateChanged)
         {
@@ -549,6 +570,11 @@ public class GameplayScreen : IAccessibleScreen
             {
                 // En Skills, leer detalles de la skill actual
                 _navigator.ReadHeroSkillDetails();
+            }
+            else if (_navigator.CurrentHeroSubsection == HeroSubsection.Looks)
+            {
+                // Looks: the current cosmetic's full description
+                _navigator.ReadHeroLookDetails();
             }
             else
             {
@@ -1125,6 +1151,10 @@ public class GameplayScreen : IAccessibleScreen
             // The "press Space" hint is wrong when the game's controller navigation opened it.
             TolkWrapper.Speak(Loc.T(GamepadNavigator.GameNavigationActive ? "action.stash.opened.empty_short" : "action.stash.opened.empty"));
         }
+
+        // The first time this run: the stash cosmetic you chose, queued after what the stash says.
+        string stash = LoadoutLooks.FirstStashVisit();
+        if (!string.IsNullOrEmpty(stash)) TolkWrapper.Speak(stash, interrupt: false);
     }
 
     private bool _inReplayState;

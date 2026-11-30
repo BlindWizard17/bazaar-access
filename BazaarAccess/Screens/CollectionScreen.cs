@@ -165,7 +165,7 @@ public class CollectionScreen : BaseScreen
         // What it looks like, in a sentence of its own after the name and status (descriptions/cosmetics.*.tsv);
         // the full description is on I.
         string summary = string.Join(", ", parts);
-        string look = Plugin.CosmeticDescriptions.Value ? CosmeticDescriptions.Short(item.CollectionItemID, item.Name) : null;
+        string look = Plugin.CosmeticDescriptions.Value ? CosmeticDescriptions.Short(item.CollectionItemID, item.Name, item.CollectionType.ToString()) : null;
         return string.IsNullOrEmpty(look) ? summary : $"{summary}. {look}";
     }
 
@@ -255,7 +255,7 @@ public class CollectionScreen : BaseScreen
             return;
         }
         var item = _currentItems[_currentItemIndex];
-        string full = CosmeticDescriptions.Full(item.CollectionItemID, item.Name);
+        string full = CosmeticDescriptions.Full(item.CollectionItemID, item.Name, item.CollectionType.ToString());
         TolkWrapper.Speak(string.IsNullOrEmpty(full) ? Loc.T("screen.collection.no_description") : full);
     }
 

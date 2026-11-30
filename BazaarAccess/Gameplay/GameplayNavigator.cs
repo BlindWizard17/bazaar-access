@@ -62,7 +62,10 @@ public class GameplayNavigator
             return;
         }
 
-        TolkWrapper.Speak(Loc.Plural("nav.board.your_board", Board.BoardCount, Board.BoardCount));
+        // The first visit of the run also describes the board cosmetic you chose.
+        string board = LoadoutLooks.FirstBoardVisit();
+        string boardLine = Loc.Plural("nav.board.your_board", Board.BoardCount, Board.BoardCount);
+        TolkWrapper.Speak(string.IsNullOrEmpty(board) ? boardLine : $"{boardLine}. {board}");
     }
 
     // ===============================================
@@ -83,6 +86,7 @@ public class GameplayNavigator
     public void HeroPreviousSubsection() => Hero.PreviousSubsection();
     public Card GetCurrentHeroSkill() => Hero.GetCurrentSkill();
     public void ReadHeroSkillDetails() => Hero.ReadSkillDetails();
+    public void ReadHeroLookDetails() => Hero.ReadLookDetails();
     public void ReadAllHeroStats() => Hero.ReadAllStats();
 
     // --- Enemy delegates ---

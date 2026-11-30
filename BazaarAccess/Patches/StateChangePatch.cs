@@ -361,6 +361,7 @@ public static class StateChangePatch
             {
                 _lastDay = 0;
                 _lastHour = 0;
+                Gameplay.LoadoutLooks.OnNewRun();
             }
 
             // Cache/clear pedestal info on state transitions

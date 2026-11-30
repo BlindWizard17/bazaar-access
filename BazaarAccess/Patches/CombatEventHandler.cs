@@ -41,6 +41,17 @@ public static class CombatEventHandler
 
         var screen = AccessibilityMgr.GetCurrentScreen() as GameplayScreen;
         screen?.OnCombatStateChanged(true);
+
+        if (Data.CurrentState?.StateName == ERunState.PVPCombat)
+            Plugin.Instance.StartCoroutine(DelayedOpponentLooks());
+    }
+
+    // A PvP opponent's skin and board, queued after the fight's opening lines.
+    private static System.Collections.IEnumerator DelayedOpponentLooks()
+    {
+        yield return new WaitForSeconds(1f);
+        string looks = Gameplay.LoadoutLooks.Opponent();
+        if (!string.IsNullOrEmpty(looks)) TolkWrapper.Speak(looks, interrupt: false);
     }
 
     /// <summary>

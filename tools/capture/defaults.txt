@@ -1,0 +1,7 @@
+# Research, not a test: the game's default cosmetics (each hero's default skin,
+# the starting board, stash, bank, card back, carpet and album) to
+# BepInEx/BazaarAccess-captures/Defaults. Run: python tools/runtests.py tools/capture/defaults.txt
+waitfor "Main Menu" 180
+wait 5
+mod capture-defaults
+waitfor "Capture (done|failed)" 600

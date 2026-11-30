@@ -1,0 +1,7 @@
+# What you have equipped, with each cosmetic's short look, as the Looks tab of
+# the hero menu (V) lists it. Run outside a run: the hero is the one picked in
+# the menu. What you equip changes, so this is checked by ear, not kept golden.
+waitfor "Main Menu" 180
+wait 5
+mod looks
+wait 3

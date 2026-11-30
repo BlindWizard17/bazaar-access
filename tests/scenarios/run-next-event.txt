@@ -1,0 +1,16 @@
+# In the NORMAL run in progress (never Ranked): Resume, leave the current shop
+# or event, pick the next Event on offer (not a fight) and record what arriving
+# says. Checked by ear, not kept golden.
+waitfor "Main Menu" 180
+wait 5
+key Home
+waitfor "^Resume" 5
+key Confirm
+waitfor "." 120
+wait 6
+key Exit
+waitfor "encounters|Encounters" 30
+wait 3
+search ", Event, " Right 4
+key Confirm
+wait 8

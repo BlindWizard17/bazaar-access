@@ -34,6 +34,8 @@ public class HeroNavigator
     private HeroSubsection _subsection = HeroSubsection.Stats;
     private int _skillIndex = 0;
     private List<SkillCard> _skills = new List<SkillCard>();
+    private int _lookIndex = 0;
+    private List<LoadoutLooks.Look> _looks = new List<LoadoutLooks.Look>();
 
     /// <summary>
     /// Callback for visual selection of hero skills (set by GameplayNavigator).
@@ -67,37 +69,74 @@ public class HeroNavigator
     }
 
     /// <summary>
-    /// Switches to the next hero subsection (Stats -> Skills -> Stats).
+    /// Switches to the next hero subsection (Stats -> Skills -> Looks -> Stats; Skills is skipped when there are none).
     /// </summary>
     public void NextSubsection()
     {
         if (_subsection == HeroSubsection.Stats)
         {
-            EnterSkillsSubsection();
+            if (_skills.Count > 0) EnterSkillsSubsection();
+            else EnterLooksSubsection();
+        }
+        else if (_subsection == HeroSubsection.Skills)
+        {
+            EnterLooksSubsection();
         }
         else
         {
-            _subsection = HeroSubsection.Stats;
-            _statIndex = 0;
-            AnnounceSubsection();
+            EnterStatsSubsection();
         }
     }
 
     /// <summary>
-    /// Switches to the previous hero subsection.
+    /// Switches to the previous hero subsection (Stats -> Looks -> Skills -> Stats).
     /// </summary>
     public void PreviousSubsection()
     {
-        if (_subsection == HeroSubsection.Skills)
+        if (_subsection == HeroSubsection.Stats)
         {
-            _subsection = HeroSubsection.Stats;
-            _statIndex = 0;
-            AnnounceSubsection();
+            EnterLooksSubsection();
         }
-        else
+        else if (_subsection == HeroSubsection.Looks && _skills.Count > 0)
         {
             EnterSkillsSubsection();
         }
+        else
+        {
+            EnterStatsSubsection();
+        }
+    }
+
+    private void EnterStatsSubsection()
+    {
+        _subsection = HeroSubsection.Stats;
+        _statIndex = 0;
+        AnnounceSubsection();
+    }
+
+    private void EnterLooksSubsection()
+    {
+        _looks = LoadoutLooks.Mine();
+        if (_looks.Count == 0)
+        {
+            TolkWrapper.Speak(Loc.T("looks.none"));
+            return;
+        }
+        _subsection = HeroSubsection.Looks;
+        if (_lookIndex < 0 || _lookIndex >= _looks.Count) _lookIndex = 0;
+        AnnounceSubsection();
+    }
+
+    private string CurrentLookLine()
+        => _lookIndex >= 0 && _lookIndex < _looks.Count ? _looks[_lookIndex].Line(Plugin.HeroMenuLooks.Value) : Loc.T("nav.empty_slot");
+
+    /// <summary>Enter on the Looks tab: the current cosmetic's full description.</summary>
+    public void ReadLookDetails()
+    {
+        if (_subsection != HeroSubsection.Looks || _lookIndex < 0 || _lookIndex >= _looks.Count) return;
+        var look = _looks[_lookIndex];
+        string full = look.Full;
+        TolkWrapper.Speak(string.IsNullOrEmpty(full) ? Loc.T("screen.collection.no_description") : $"{look.Name}. {full}");
     }
 
     private void EnterSkillsSubsection()
@@ -131,6 +170,10 @@ public class HeroNavigator
             if (!string.IsNullOrEmpty(rank) && ItemReader.IsRankedMode())
                 msg += ". " + Loc.T("vocab.hero.rank", rank);
             TolkWrapper.Speak(msg);
+        }
+        else if (_subsection == HeroSubsection.Looks)
+        {
+            TolkWrapper.Speak(Loc.Plural("looks.tab_intro", _looks.Count, _looks.Count, CurrentLookLine()));
         }
         else
         {
@@ -278,6 +321,16 @@ public class HeroNavigator
             _statIndex++;
             AnnounceStat();
         }
+        else if (_subsection == HeroSubsection.Looks)
+        {
+            if (_lookIndex >= _looks.Count - 1)
+            {
+                TolkWrapper.Speak(Loc.T("nav.end_of_list"));
+                return;
+            }
+            _lookIndex++;
+            TolkWrapper.Speak(CurrentLookLine());
+        }
         else
         {
             if (_skills.Count == 0) return;
@@ -305,6 +358,16 @@ public class HeroNavigator
             }
             _statIndex--;
             AnnounceStat();
+        }
+        else if (_subsection == HeroSubsection.Looks)
+        {
+            if (_lookIndex <= 0)
+            {
+                TolkWrapper.Speak(Loc.T("nav.start_of_list"));
+                return;
+            }
+            _lookIndex--;
+            TolkWrapper.Speak(CurrentLookLine());
         }
         else
         {

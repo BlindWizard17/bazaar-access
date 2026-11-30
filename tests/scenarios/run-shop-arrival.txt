@@ -1,0 +1,16 @@
+# In the NORMAL run in progress (started by run-explore; never Ranked): Resume
+# from the main menu, enter the merchant on offer and record what arriving
+# says, then L. Checked by ear, not kept golden.
+waitfor "Main Menu" 180
+wait 5
+key Home
+waitfor "^Resume" 5
+key Confirm
+waitfor "Encounters|Shop|Day" 120
+wait 6
+mod where
+key Confirm
+wait 8
+mod where
+key Look
+wait 3

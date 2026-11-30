@@ -1,0 +1,6 @@
+# Reads the whole main menu from the top, to see what it offers right now
+# (a run in progress changes it). Checked by ear, not kept golden.
+waitfor "Main Menu" 180
+wait 5
+key Home
+readall Down 40

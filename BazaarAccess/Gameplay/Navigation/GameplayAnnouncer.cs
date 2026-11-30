@@ -145,6 +145,17 @@ public class GameplayAnnouncer
                 break;
         }
 
+        // A run's first announcement opens with your hero in their skin.
+        string intro = LoadoutLooks.TakeRunIntro();
+        if (!string.IsNullOrEmpty(intro)) announcement = $"{intro}. {announcement}";
+
+        // Arriving at a merchant or an event: who it is and how they look, once per visit.
+        if (runState == ERunState.Choice || runState == ERunState.Loot || runState == ERunState.Encounter)
+        {
+            string visit = EncounterLook.ForArrival();
+            if (!string.IsNullOrEmpty(visit)) announcement = $"{announcement}: {visit}";
+        }
+
         TolkWrapper.Speak(announcement);
 
         if (runState != ERunState.Combat && runState != ERunState.PVPCombat)

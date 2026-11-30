@@ -20,7 +20,8 @@ public enum NavigationSection
 public enum HeroSubsection
 {
     Stats,      // Hero stats (health, gold, level, etc.)
-    Skills      // Equipped hero skills
+    Skills,     // Equipped hero skills
+    Looks       // Equipped cosmetics and what they look like (LoadoutLooks)
 }
 
 /// <summary>

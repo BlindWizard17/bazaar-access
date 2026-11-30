@@ -1,0 +1,8 @@
+# Research, not a test: the portraits of every merchant and event
+# (EventEncounter cards) to BepInEx/BazaarAccess-captures/Encounters-EventEncounter.
+# For monsters or altars: capture-encounters CombatEncounter / PedestalEncounter / All.
+# Run: python tools/runtests.py tools/capture/encounters.txt
+waitfor "Main Menu" 180
+wait 5
+mod capture-encounters EventEncounter
+waitfor "Capture (done|failed)" 3600

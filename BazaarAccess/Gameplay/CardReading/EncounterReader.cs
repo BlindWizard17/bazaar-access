@@ -127,6 +127,16 @@ internal static class EncounterReader
             sb.Append(flavor);
         }
 
+        // What the merchant or event host looks like (descriptions/encounters.*.tsv).
+        string look = card.Type == ECardType.EventEncounter
+            ? EncounterDescriptions.Full(card.Template?.ArtKey, CardProperties.GetCardName(card))
+            : null;
+        if (!string.IsNullOrEmpty(look))
+        {
+            sb.Append(". ");
+            sb.Append(look);
+        }
+
         return sb.ToString();
     }
 

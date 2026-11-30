@@ -19,7 +19,7 @@ namespace BazaarAccess.Core;
 /// Developer test mode (config "Debug.TestMode"): runs commands written to BepInEx/BazaarAccess-commands.txt,
 /// one per line, so a session can be driven without a keyboard or controller. Every spoken line is logged as "SPEECH:".
 /// Commands: key &lt;AccessibleKey&gt; | realkey &lt;AccessibleKey&gt; | nav &lt;NavCommand&gt; (game's controller navigation) | scheme &lt;InputScheme&gt; |
-/// click &lt;button GameObject name&gt; | escape | wait &lt;seconds&gt; | where | capture &lt;type | All&gt; [max] | quit.
+/// click &lt;button GameObject name&gt; | escape | wait &lt;seconds&gt; | where | capture &lt;type | All&gt; [max] | looks | quit.
 /// The speech tests (tools/runtests.py) also create BepInEx/BazaarAccess-mute.txt so a run logs speech without saying it.
 /// </summary>
 public class TestCommandRunner : MonoBehaviour
@@ -161,6 +161,19 @@ public class TestCommandRunner : MonoBehaviour
                 // capture <collection type | All> [max]: saves the cosmetics' pictures for describing them (CollectibleCapture).
                 var captureArgs = arg.Split(' ');
                 CollectibleCapture.Run(captureArgs[0], captureArgs.Length > 1 ? int.Parse(captureArgs[1]) : int.MaxValue);
+                break;
+            case "capture-encounters":
+                // capture-encounters <card type | All> [max]: saves the encounters' portraits (merchants, events, monsters).
+                var encounterArgs = arg.Split(' ');
+                CollectibleCapture.RunEncounters(encounterArgs[0], encounterArgs.Length > 1 ? int.Parse(encounterArgs[1]) : int.MaxValue);
+                break;
+            case "capture-defaults":
+                CollectibleCapture.RunDefaults();
+                break;
+            case "looks":
+                // Says what you have equipped, as the Looks tab of the hero menu would (Gameplay/LoadoutLooks).
+                foreach (var look in Gameplay.LoadoutLooks.Mine())
+                    TolkWrapper.Speak(look.Line(Gameplay.DescriptionMode.Short), interrupt: false);
                 break;
             case "quit":
                 Application.Quit();

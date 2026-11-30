@@ -270,6 +270,15 @@ nav.board.no_items = No items on board
 nav.slot.position = Slot {0} of {1}
 nav.slot.empty = empty
 nav.slot.no_effect = no slot effect
+nav.look.nobody = You are not visiting anyone
+nav.look.no_description = {0}, no description yet
+looks.none = No cosmetics equipped
+looks.default_skin = {0}, default look
+looks.tab_intro.one = Looks, {0} item. {1}
+looks.tab_intro.other = Looks, {0} items. {1}
+looks.run_intro = You set out as {0}
+looks.run_intro_described = You set out as {0}. {1}
+looks.opponent = {0}: {1}
 
 # --- Enemy navigation (EnemyNavigator.cs) ---
 nav.enemy.none = No enemy

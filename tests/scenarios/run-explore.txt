@@ -1,0 +1,15 @@
+# Starts a NORMAL run (never Ranked) and reads what the run offers first.
+# Exploration for in-run tests; checked by ear, not kept golden.
+waitfor "Main Menu" 180
+wait 5
+key Home
+waitfor "^Normal" 5
+key Confirm
+wait 2
+search "^Ready" Down 10
+key Confirm
+waitfor "." 120
+wait 8
+mod where
+readall Down 20
+wait 2
