@@ -148,6 +148,7 @@ public class CollectionScreen : BaseScreen
         else
             parts.Add(Loc.T("screen.collection.item_unknown"));
 
+
         // Rarity
         // The server sends the rarity in English ("Gold"): use the localized tier name when it matches.
         // Default items (e.g. the starting stash) have the placeholder rarity "Invalid": not read.
@@ -161,7 +162,11 @@ public class CollectionScreen : BaseScreen
         if (_collectionManager != null && _collectionManager.IsCollectibleOfIDEquipped(item))
             parts.Add(Loc.T("screen.collection.equipped"));
 
-        return string.Join(", ", parts);
+        // What it looks like, in a sentence of its own after the name and status (descriptions/cosmetics.*.tsv);
+        // the full description is on I.
+        string summary = string.Join(", ", parts);
+        string look = Plugin.CosmeticDescriptions.Value ? CosmeticDescriptions.Short(item.CollectionItemID, item.Name) : null;
+        return string.IsNullOrEmpty(look) ? summary : $"{summary}. {look}";
     }
 
     public override void OnFocus()
@@ -234,7 +239,24 @@ public class CollectionScreen : BaseScreen
             case AccessibleKey.Confirm:
                 ConfirmItem();
                 return;
+
+            case AccessibleKey.Info:
+                ReadFullDescription();
+                return;
         }
+    }
+
+    // I: the full description of what the current cosmetic looks like.
+    private void ReadFullDescription()
+    {
+        if (_currentItems.Length == 0)
+        {
+            TolkWrapper.Speak(Loc.T("screen.collection.no_items_category"));
+            return;
+        }
+        var item = _currentItems[_currentItemIndex];
+        string full = CosmeticDescriptions.Full(item.CollectionItemID, item.Name);
+        TolkWrapper.Speak(string.IsNullOrEmpty(full) ? Loc.T("screen.collection.no_description") : full);
     }
 
     private void NavigateCategory(int direction)

@@ -267,6 +267,9 @@ nav.board.your_board.one = Tu tablero, {0} objeto
 nav.board.your_board.other = Tu tablero, {0} objetos
 nav.board.empty_showing_stash = Tablero vacío, mostrando el alijo
 nav.board.no_items = No hay objetos en el tablero
+nav.slot.position = Casilla {0} de {1}
+nav.slot.empty = vacía
+nav.slot.no_effect = sin efecto de casilla
 
 # --- Navegación del oponente (EnemyNavigator.cs) ---
 nav.enemy.none = Sin oponente
@@ -592,6 +595,7 @@ screen.collection.already_equipped = {0} ya está equipado
 screen.collection.equipping = Equipando {0}
 screen.collection.equipped_done = {0} equipado
 screen.collection.equip_failed = No se ha podido equipar el objeto
+screen.collection.no_description = Este objeto aún no tiene descripción
 
 # --- HeroSelectUI (hero picker popup) ---
 ui.heroselect.name = Elegir héroe
@@ -839,6 +843,15 @@ patch.hero.unknown = Desconocido
 patch.menu.tier_unlocked = Nivel {0} desbloqueado
 patch.menu.marketplace = Mercado
 patch.menu.player_profile = Perfil del jugador
+screen.profile.rank = Rango
+screen.profile.season_high = Máximo de la temporada
+screen.profile.career_high = Máximo histórico
+screen.profile.trophy.diamond = Trofeos de diamante
+screen.profile.trophy.gold = Trofeos de oro
+screen.profile.trophy.silver = Trofeos de plata
+screen.profile.trophy.bronze = Trofeos de bronce
+screen.profile.trophy.total = Trofeos totales
+screen.profile.top_hero = Héroe destacado {0}: {1}, {2} jugadores derrotados
 
 # --- StateChangePatch.cs (nombres de estado que no existen en el texto del juego, y el día/hora que añade el mod) ---
 patch.state.shop = Tienda

@@ -40,6 +40,8 @@ ITEM MANAGEMENT
   Shift+Up           Move item to Stash
   Shift+Down         Move item to Board
   Shift+Left/Right   Reorder items on Board
+  Ctrl+Left/Right    Scan the board slot by slot: what sits in each slot and its
+                     slot effects (stove, freezer, music notes...)
 
 ACTION MENU (press Enter on board/stash item)
   Up/Down            Navigate options (Sell, Upgrade, Enchant, Move)
@@ -54,7 +56,6 @@ ACTION MENU (press Enter on board/stash item)
 DETAILED INFO
 up/down arrows, Read card text line by line and hero stats
 Alternative keys,   Ctrl+Up/Down       Read item details line by line / Navigate hero stats
-  Ctrl+Left/Right    Switch hero subsection (Stats <-> Skills)
   I                  Show item properties/keywords descriptions
   X                  Inspect item (full details panel), or preview a
                      combat encounter's monster loadout
@@ -158,6 +159,18 @@ LOGIN SCREENS
 - Left/Right on toggles: toggle on/off
 
 
+COLLECTION
+----------
+- Left/Right: switch category (hero skins, boards, carpets...)
+- Up/Down: move through your items; each says what it looks like in a sentence
+- I: the full description of what the current item looks like
+- Enter: equip
+- Descriptions cover hero skins, boards, carpets, card backs, banks, stashes and
+  albums, written from the game's own art. Card skins have none yet.
+- To hear only names, set CosmeticDescriptions = false in
+  BepInEx/config/BazaarAccess.cfg (the I key still works).
+
+
 FEATURES
 --------
 - Full keyboard navigation (no mouse required)
@@ -165,6 +178,7 @@ FEATURES
 - Real-time combat narration
 - Victory/defeat announcements
 - Item property descriptions (I key)
+- Descriptions of what cosmetics look like, in the collection
 - Item inspect panel (X key) for full item details
 - Combat encounter preview (X on a combat encounter): monster loadout, level, exp, gold
 - Rage / enrage stat reading and announcements

@@ -267,6 +267,9 @@ nav.board.your_board.one = Your board, {0} item
 nav.board.your_board.other = Your board, {0} items
 nav.board.empty_showing_stash = Board empty, showing stash
 nav.board.no_items = No items on board
+nav.slot.position = Slot {0} of {1}
+nav.slot.empty = empty
+nav.slot.no_effect = no slot effect
 
 # --- Enemy navigation (EnemyNavigator.cs) ---
 nav.enemy.none = No enemy
@@ -592,6 +595,7 @@ screen.collection.already_equipped = {0} is already equipped
 screen.collection.equipping = Equipping {0}
 screen.collection.equipped_done = {0} equipped
 screen.collection.equip_failed = Failed to equip item
+screen.collection.no_description = No description of this item yet
 
 # --- HeroSelectUI (hero picker popup) ---
 ui.heroselect.name = Choose hero
@@ -839,6 +843,15 @@ patch.hero.unknown = Unknown
 patch.menu.tier_unlocked = Tier {0} unlocked
 patch.menu.marketplace = Marketplace
 patch.menu.player_profile = Player Profile
+screen.profile.rank = Rank
+screen.profile.season_high = Season high
+screen.profile.career_high = Career high
+screen.profile.trophy.diamond = Diamond trophies
+screen.profile.trophy.gold = Gold trophies
+screen.profile.trophy.silver = Silver trophies
+screen.profile.trophy.bronze = Bronze trophies
+screen.profile.trophy.total = Total trophies
+screen.profile.top_hero = Top hero {0}: {1}, {2} players defeated
 
 # --- StateChangePatch.cs (state names not present in the game's own text, and mod-added day/hour) ---
 patch.state.shop = Shop

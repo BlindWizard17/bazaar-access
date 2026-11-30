@@ -72,6 +72,7 @@
        the mod without texts. The copies on disk are the editable override (see Core/Loc.cs). -->
   <ItemGroup>
     <EmbeddedResource Include="Localization\*.txt" />
+    <EmbeddedResource Include="..\descriptions\cosmetics.*.tsv" LogicalName="BazaarAccess.Descriptions.%(Filename)%(Extension)" WithCulture="false" />
   </ItemGroup>
 
   <Target Name="CopyToPlugins" AfterTargets="Build">
