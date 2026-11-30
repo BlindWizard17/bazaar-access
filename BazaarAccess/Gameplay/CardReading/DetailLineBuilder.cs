@@ -410,13 +410,14 @@ internal static class DetailLineBuilder
             AddStatLine(lines, card, entry.Type, entry.Label);
     }
 
+    /// <summary>
+    /// The item's cooldown, as the card shows it. CooldownMax is the cooldown itself (what the game's
+    /// CooldownRenderer displays); Cooldown is the live timer towards the next use, which can hold a
+    /// partial value after the item moves ("0.5" read on a 5 second item).
+    /// </summary>
     internal static float? GetCooldownSeconds(Card card)
     {
-        var cooldown = card.GetAttributeValue(ECardAttributeType.Cooldown);
-        if (!cooldown.HasValue || cooldown.Value <= 0)
-        {
-            cooldown = card.GetAttributeValue(ECardAttributeType.CooldownMax);
-        }
+        var cooldown = card.GetAttributeValue(ECardAttributeType.CooldownMax);
         if (cooldown.HasValue && cooldown.Value > 0)
         {
             return cooldown.Value / 1000f;

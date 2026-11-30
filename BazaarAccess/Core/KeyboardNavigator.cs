@@ -113,10 +113,12 @@ public class KeyboardNavigator : MonoBehaviour
             // Shift+Left/Right = reorder items
             case KeyCode.LeftArrow:
                 if (shift) return AccessibleKey.ReorderLeft;
+                if (ctrl) return AccessibleKey.ScanSlotLeft;
                 return AccessibleKey.Left;
 
             case KeyCode.RightArrow:
                 if (shift) return AccessibleKey.ReorderRight;
+                if (ctrl) return AccessibleKey.ScanSlotRight;
                 return AccessibleKey.Right;
 
             // Main actions

@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Linq;
 using BazaarAccess.Accessibility;
 using BazaarAccess.Core;
@@ -8,6 +9,7 @@ using TheBazaar.AppFramework;
 using TheBazaar.UI;
 using TheBazaar.UI.Menu;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace BazaarAccess.UI;
 
@@ -24,7 +26,25 @@ public class HeroSelectUI : BaseUI
     {
         _popup = popup;
         Initialize();
+        Plugin.Instance.StartCoroutine(KeepGameFocusOff());
     }
+
+    // Each hero option takes the game's focus when it is enabled if it is the selected hero (HeroOptionController.OnEnable).
+    // From the second opening the popup shows at once, while the Enter that opened it is still down, and the game's own
+    // submit then "clicks" that hero: SelectHero closes the popup. Clearing the focus for a moment keeps the press to the mod.
+    private static IEnumerator KeepGameFocusOff()
+    {
+        float until = Time.realtimeSinceStartup + FocusGuardSeconds;
+        while (Time.realtimeSinceStartup < until)
+        {
+            var eventSystem = EventSystem.current;
+            if (eventSystem != null && eventSystem.currentSelectedGameObject != null)
+                eventSystem.SetSelectedGameObject(null);
+            yield return null;
+        }
+    }
+
+    private const float FocusGuardSeconds = 0.5f;
 
     protected override void BuildMenu()
     {

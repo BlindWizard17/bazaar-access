@@ -411,6 +411,8 @@ public enum AccessibleKey
     // Wins info
     WinsInfo,       // W - Announce current wins/victories
     // Combat mode toggle
+    ScanSlotLeft,   // Ctrl+Left - previous board slot and its slot effects
+    ScanSlotRight,  // Ctrl+Right - next board slot and its slot effects
     ToggleCombatMode,  // Ctrl+M - Toggle between individual and batched combat announcements
     // Action mode
     ActionModeToggle,  // Enter on board/stash item - Opens action menu

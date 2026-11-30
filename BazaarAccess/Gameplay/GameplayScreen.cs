@@ -6,6 +6,7 @@ using BazaarAccess.Core;
 using BazaarAccess.Patches;
 using BazaarAccess.Gameplay.CombatEncounterPreview;
 using BazaarAccess.Gameplay.ItemInspect;
+using BazaarAccess.Gameplay.Navigation;
 using BazaarGameClient.Domain.Models.Cards;
 using BazaarGameShared.Domain.Core.Types;
 using BazaarGameShared.Domain.Runs;
@@ -26,6 +27,7 @@ public class GameplayScreen : IAccessibleScreen
     public string ScreenName => "Gameplay";
 
     private readonly GameplayNavigator _navigator;
+    private readonly BoardSlotScanner _slotScanner = new BoardSlotScanner();
     private readonly ActionMenuHandler _actionMenu;
     private readonly CombatInputHandler _combatHandler;
     private readonly ReplayInputHandler _replayHandler;
@@ -65,6 +67,13 @@ public class GameplayScreen : IAccessibleScreen
         if (_shopItemMenu.IsActive)
         {
             _shopItemMenu.HandleInput(key);
+            return;
+        }
+
+        // Ctrl+Left/Right scan the board slot by slot in every gameplay state (shop, combat, replay, recap).
+        if (key == AccessibleKey.ScanSlotLeft || key == AccessibleKey.ScanSlotRight)
+        {
+            _slotScanner.Scan(key == AccessibleKey.ScanSlotRight ? 1 : -1);
             return;
         }
 

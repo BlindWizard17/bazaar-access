@@ -245,6 +245,16 @@ public static class EffectFormatter
     public static string GetFriendlyAttributeName(string attrType)
     {
         if (string.IsNullOrEmpty(attrType)) return null;
+        return GetKnownAttributeName(attrType) ?? attrType.ToLower().Replace("amount", "").Trim();
+    }
+
+    /// <summary>
+    /// The game's word or the mod's own name for an attribute, or null when neither has one (the
+    /// enum name squashed to lower case, "percentcooldownreduction", is not something to say aloud).
+    /// </summary>
+    public static string GetKnownAttributeName(string attrType)
+    {
+        if (string.IsNullOrEmpty(attrType)) return null;
 
         string gameWord = GameVocabulary.Keyword(attrType);
         if (gameWord != attrType) return gameWord;
@@ -272,7 +282,7 @@ public static class EffectFormatter
             "TempoCost" => "tempo cost",
             "Counter" => "counter",
             "RepairTargets" => "repair targets",
-            _ => attrType.ToLower().Replace("amount", "").Trim()
+            _ => null
         };
     }
 

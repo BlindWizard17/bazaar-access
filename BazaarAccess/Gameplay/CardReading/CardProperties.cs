@@ -20,33 +20,16 @@ namespace BazaarAccess.Gameplay.CardReading;
 internal static class CardProperties
 {
     /// <summary>
-    /// Tags relevant to the user (item types).
-    /// Excludes technical tags like Unsellable, Unstashable, etc.
+    /// Technical tags the game keeps for its own bookkeeping, never shown on an item. Every other tag (an item type) is
+    /// read, so a tag a game update adds (Instrument, Sigil and Trap were missed by the old allow-list) needs no mod change.
     /// </summary>
-    private static readonly HashSet<ECardTag> RelevantTags = new HashSet<ECardTag>
+    private static readonly HashSet<ECardTag> HiddenTags = new HashSet<ECardTag>
     {
-        ECardTag.Weapon,
-        ECardTag.Property,
-        ECardTag.Food,
-        ECardTag.Potion,
-        ECardTag.Tool,
-        ECardTag.Vehicle,
-        ECardTag.Aquatic,
-        ECardTag.Friend,
-        ECardTag.Core,
-        ECardTag.Ray,
-        ECardTag.Dinosaur,
-        ECardTag.Apparel,
-        ECardTag.Toy,
-        ECardTag.Tech,
-        ECardTag.Dragon,
-        ECardTag.Ingredient,
-        ECardTag.Relic,
-        ECardTag.Reagent,
-        ECardTag.Map,
-        ECardTag.Key,
-        ECardTag.Drone,
-        ECardTag.Loot
+        ECardTag.Unsellable,
+        ECardTag.Unstashable,
+        ECardTag.Merchant,
+        ECardTag.Event,
+        ECardTag.Combat
     };
 
     public static string GetCardName(Card card)
@@ -156,7 +139,7 @@ internal static class CardProperties
             return string.Empty;
 
         var relevantTags = card.Tags
-            .Where(t => RelevantTags.Contains(t))
+            .Where(t => !HiddenTags.Contains(t))
             .Select(t => GameVocabulary.Tag(t))
             .ToList();
 
@@ -166,7 +149,7 @@ internal static class CardProperties
     /// <summary>
     /// Checks if a tag is in the relevant tags set. Used by PropertyDescriber.
     /// </summary>
-    internal static bool IsRelevantTag(ECardTag tag) => RelevantTags.Contains(tag);
+    internal static bool IsRelevantTag(ECardTag tag) => !HiddenTags.Contains(tag);
 
     public static string GetTemperatureState(Card card)
     {

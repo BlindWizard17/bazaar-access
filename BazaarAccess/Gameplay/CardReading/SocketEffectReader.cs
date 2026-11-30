@@ -44,6 +44,31 @@ public static class SocketEffectReader
         return lines;
     }
 
+    /// <summary>
+    /// The socket effects on one slot of a board (owner and section), one line each, for the slot scanner.
+    /// </summary>
+    public static List<string> GetEffectsAtSocket(object owner, EInventorySection section, EContainerSocketId socket)
+    {
+        var lines = new List<string>();
+        try
+        {
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var effect in Data.Entities.Values)
+            {
+                if (effect.Type != ECardType.SocketEffect || !ReferenceEquals(effect.Owner, owner) || effect.Section != section) continue;
+                if (!Navigation.BoardSlotScanner.Covers(effect, socket)) continue;
+
+                string line = Describe(effect);
+                if (!string.IsNullOrEmpty(line) && seen.Add(line)) lines.Add(line);
+            }
+        }
+        catch (Exception ex)
+        {
+            Plugin.Logger.LogWarning($"SocketEffectReader error: {ex.Message}");
+        }
+        return lines;
+    }
+
     private static string Describe(Card effect)
     {
         var localization = effect.Template?.Localization;

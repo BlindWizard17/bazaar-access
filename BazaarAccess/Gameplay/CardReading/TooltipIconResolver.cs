@@ -248,7 +248,7 @@ internal static class TooltipIconResolver
     {
         return key.StartsWith("Custom_", StringComparison.Ordinal)
             ? null
-            : EffectFormatter.GetFriendlyAttributeName(key);
+            : EffectFormatter.GetKnownAttributeName(key); // no name: the value stays as the text has it ("reduced by 10%")
     }
 
     /// <summary>
