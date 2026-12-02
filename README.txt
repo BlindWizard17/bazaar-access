@@ -73,6 +73,8 @@ MESSAGE BUFFER
 INFO
   T                  Board capacity (slots used/available)
   S                  Stash capacity (items/total)
+  W                  Wins so far
+  D                  Day and hour of the run ("Day 3, hour 2")
 control+m, switch combat reading modes, batched/wave mode > individual actions mode.
 
 OTHER

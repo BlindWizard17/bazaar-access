@@ -112,6 +112,27 @@ public static class LoadoutLooks
     }
 
     /// <summary>
+    /// The board scene has loaded, before its first state announcement. The game's NewRun state never reaches the mod
+    /// (the run is made before the board loads), so a run at its very start (day 1, hour 0) counts as a new one; a
+    /// resumed run only gets its board and stash shown again.
+    /// </summary>
+    public static void OnEnterGameplay()
+    {
+        try
+        {
+            var run = Data.Run;
+            bool fresh = run != null && (int)run.Day == 1 && (int)run.Hour == 0;
+            Plugin.Logger.LogInfo($"LoadoutLooks: entered gameplay, day {run?.Day}, hour {run?.Hour}, new run: {fresh}");
+            if (fresh) OnNewRun();
+            else _shownThisRun.Clear();
+        }
+        catch (Exception ex)
+        {
+            Plugin.Logger.LogWarning($"LoadoutLooks.OnEnterGameplay: {ex.Message}");
+        }
+    }
+
+    /// <summary>
     /// Run start: "You set out as Loose Cannon Vanessa", with the skin's look as the RunStartLook setting asks; once per
     /// run, on the run's first state announcement. Null when there is nothing to say.
     /// </summary>

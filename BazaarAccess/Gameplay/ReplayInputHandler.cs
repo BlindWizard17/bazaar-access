@@ -61,6 +61,10 @@ public class ReplayInputHandler
                 _navigator.AnnounceWins();
                 return;
 
+            case AccessibleKey.DayInfo: // D = Day and hour
+                _navigator.AnnounceDayHour();
+                return;
+
             case AccessibleKey.Back: // Backspace = Exit recap
                 _onRecapBack();
                 return;
@@ -178,6 +182,10 @@ public class ReplayInputHandler
 
             case AccessibleKey.WinsInfo:
                 _navigator.AnnounceWins();
+                break;
+
+            case AccessibleKey.DayInfo:
+                _navigator.AnnounceDayHour();
                 break;
 
             case AccessibleKey.Back:

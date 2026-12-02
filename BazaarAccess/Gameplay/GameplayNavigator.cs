@@ -184,6 +184,7 @@ public class GameplayNavigator
     public void AnnounceCurrentItem() => _announcer.AnnounceCurrentItem();
     public void ReadDetailedInfo() => _announcer.ReadDetailedInfo();
     public void AnnounceWins() => _announcer.AnnounceWins();
+    public void AnnounceDayHour() => _announcer.AnnounceDayHour();
     public string GetCurrentItemSizeInfo() => _announcer.GetCurrentItemSizeInfo();
     public bool WillAutoExit() => _announcer.WillAutoExit();
     public bool CanExit() => _announcer.CanExit();

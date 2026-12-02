@@ -410,6 +410,7 @@ public enum AccessibleKey
     DamageTaken,    // 4 - Damage taken (number only)
     // Wins info
     WinsInfo,       // W - Announce current wins/victories
+    DayInfo,        // D - Announce the current day and hour of the run
     // Combat mode toggle
     Look,           // L - what the merchant or event host you are visiting looks like
     ScanSlotLeft,   // Ctrl+Left - previous board slot and its slot effects

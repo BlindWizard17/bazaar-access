@@ -147,7 +147,7 @@ public class GameplayAnnouncer
 
         // A run's first announcement opens with your hero in their skin.
         string intro = LoadoutLooks.TakeRunIntro();
-        if (!string.IsNullOrEmpty(intro)) announcement = $"{intro}. {announcement}";
+        if (!string.IsNullOrEmpty(intro)) announcement = $"{intro.TrimEnd('.', ' ')}. {announcement}";
 
         // Arriving at a merchant or an event: who it is and how they look, once per visit.
         if (runState == ERunState.Choice || runState == ERunState.Loot || runState == ERunState.Encounter)
@@ -303,6 +303,16 @@ public class GameplayAnnouncer
     {
         int wins = (int)(Data.Run?.Victories ?? 0);
         TolkWrapper.Speak(Loc.Plural("nav.wins", wins, wins));
+    }
+
+    /// <summary>D: where the run is in time, "Day 3, hour 2" ("Day 1, start of the day" before the first hour).</summary>
+    public void AnnounceDayHour()
+    {
+        var run = Data.Run;
+        if (run == null) return;
+        int day = (int)run.Day;
+        int hour = (int)run.Hour;
+        TolkWrapper.Speak(hour > 0 ? Loc.T("nav.day_hour", day, hour) : Loc.T("nav.day_start", day));
     }
 
     public string GetCurrentItemSizeInfo()

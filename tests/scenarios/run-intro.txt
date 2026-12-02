@@ -1,0 +1,18 @@
+# Starts a NORMAL run (never Ranked): the run should open with "You set out as <skin>",
+# and D should read the day and hour. Checked by ear, not kept golden.
+waitfor "Main Menu" 180
+wait 5
+key Home
+waitfor "^Normal" 5
+key Confirm
+wait 2
+search "^Ready" Down 10
+key Confirm
+waitfor "set out as" 120
+wait 8
+key DayInfo
+wait 2
+key Right
+wait 2
+key DayInfo
+wait 2

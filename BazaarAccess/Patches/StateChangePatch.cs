@@ -340,6 +340,20 @@ public static class StateChangePatch
 
     #endregion
 
+    /// <summary>Whether the game is on its post-fight screen (ReplayState) right now.</summary>
+    public static bool IsGameInReplayState()
+    {
+        try
+        {
+            if (_replayStateType == null) _replayStateType = typeof(AppState).Assembly.GetType("TheBazaar.ReplayState");
+            return _replayStateType != null && _replayStateType.IsInstanceOfType(AppState.CurrentState);
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
     #region Event Handlers
 
     /// <summary>

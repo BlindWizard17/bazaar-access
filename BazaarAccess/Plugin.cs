@@ -16,6 +16,7 @@ public class Plugin : BaseUnityPlugin
     internal static ConfigEntry<bool> UseBatchedCombatMode;
     internal static ConfigEntry<ControllerMode> ControllerMode;
     internal static ConfigEntry<bool> TestMode;
+    internal static ConfigEntry<bool> LogKeysAndSpeech;
     internal static ConfigEntry<bool> CosmeticDescriptions;
     internal static ConfigEntry<Gameplay.DescriptionMode> ShopDescriptions;
     internal static ConfigEntry<Gameplay.DescriptionMode> HeroMenuLooks;
@@ -84,6 +85,13 @@ public class Plugin : BaseUnityPlugin
             "PvpOpponentLooks",
             Gameplay.DescriptionMode.Short,
             "When a PvP fight starts, the opponent's hero skin and board are described: Full, Short, or Off to say nothing."
+        );
+
+        LogKeysAndSpeech = Config.Bind(
+            "Debug",
+            "LogKeysAndSpeech",
+            true,
+            "Writes each key you press and each line the mod speaks to BepInEx/LogOutput.log, so a bug you report can be traced afterwards. The log starts fresh each time the game starts."
         );
 
         TestMode = Config.Bind(

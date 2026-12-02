@@ -18,6 +18,7 @@ BepInEx/LogOutput.log and closes the game afterwards. It plays on your real
 account, so scenarios should only read menus, never buy, sell or start a run.
 """
 import argparse
+import csv
 import difflib
 import os
 import re
@@ -306,9 +307,16 @@ def split_args(line):
 
 
 def is_running():
-    out = subprocess.run(["tasklist", "/FI", f"IMAGENAME eq {GAME_PROCESS}", "/NH"],
+    # A game that crashed can leave a process behind that Windows won't end, using under a megabyte; only a process
+    # with real memory in use (a running game uses gigabytes) counts.
+    out = subprocess.run(["tasklist", "/FI", f"IMAGENAME eq {GAME_PROCESS}", "/NH", "/FO", "CSV"],
                          capture_output=True, text=True).stdout
-    return GAME_PROCESS.lower() in out.lower()
+    for row in csv.reader(out.splitlines()):
+        if len(row) >= 5 and row[0].lower() == GAME_PROCESS.lower():
+            kb = int(re.sub(r"\D", "", row[4]) or 0)
+            if kb > 50_000:
+                return True
+    return False
 
 
 def remove(path):

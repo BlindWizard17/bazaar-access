@@ -339,6 +339,8 @@ nav.action.reroll_hint = R to refresh ({0} gold)
 nav.action.none_available = No actions available
 nav.wins.one = {0} win
 nav.wins.other = {0} wins
+nav.day_hour = Day {0}, hour {1}
+nav.day_start = Day {0}, start of the day
 nav.item.no_size_info = No size info
 nav.item.size_info = {0}: Size {1} ({2})
 
@@ -442,7 +444,7 @@ action.no.item.selected = No item selected
 action.not.at.pedestal = Not at a pedestal
 action.no.property.info = No property information available
 action.properties.list = {0} properties: {1}
-action.help.text = Left/Right: Navigate items. Up/Down: Read details. Tab: Switch section. Space: Toggle stash. G: Go to stash. B: Board. V: Hero. C: Choices. F: Enemy. X: Inspect. I: Properties. W: Wins. Enter: Select, or open a menu on shop and board items. E: Exit. R: Refresh. In Action menu: S sell, U upgrade, M move, Arrows reorder. Ctrl+Arrows: Detail reading. Period/Comma: Messages.
+action.help.text = Left/Right: Navigate items. Up/Down: Read details. Tab: Switch section. Space: Toggle stash. G: Go to stash. B: Board. V: Hero. C: Choices. F: Enemy. X: Inspect. I: Properties. W: Wins. D: Day and hour. Enter: Select, or open a menu on shop and board items. E: Exit. R: Refresh. In Action menu: S sell, U upgrade, M move, Arrows reorder. Ctrl+Arrows: Detail reading. Period/Comma: Messages.
 action.exited.enemy.view = Exited enemy view
 action.nothing.selected = Nothing selected
 action.nothing.to.inspect = Nothing to inspect

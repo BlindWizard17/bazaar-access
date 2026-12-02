@@ -243,6 +243,10 @@ public class CombatInputHandler
                 _navigator.AnnounceWins();
                 break;
 
+            case AccessibleKey.DayInfo:
+                _navigator.AnnounceDayHour();
+                break;
+
             case AccessibleKey.PlayerHealth:
                 TolkWrapper.Speak(CombatDescriber.GetPlayerHealth());
                 break;

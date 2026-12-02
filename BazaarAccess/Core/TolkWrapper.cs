@@ -43,12 +43,19 @@ public static class TolkWrapper
         }
     }
 
-    // Test mode: log each spoken line with the methods that produced it, to trace stray announcements.
+    // Each spoken line goes to the log (setting Debug.LogKeysAndSpeech), so a reported bug can be traced afterwards;
+    // test mode adds the methods that produced it, to trace stray announcements.
     private const int SpeechCallerFrames = 4;
 
     private static void LogSpeech(string text)
     {
-        if (Plugin.TestMode == null || !Plugin.TestMode.Value) return;
+        bool testMode = Plugin.TestMode != null && Plugin.TestMode.Value;
+        if (!testMode)
+        {
+            if (Plugin.LogKeysAndSpeech != null && Plugin.LogKeysAndSpeech.Value)
+                Plugin.Logger.LogInfo($"SPEECH: {text}");
+            return;
+        }
         var frames = new System.Diagnostics.StackTrace(2, false).GetFrames() ?? new System.Diagnostics.StackFrame[0];
         var callers = new System.Collections.Generic.List<string>();
         foreach (var frame in frames)

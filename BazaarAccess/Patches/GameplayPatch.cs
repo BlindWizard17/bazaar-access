@@ -79,6 +79,9 @@ public static class GameplayPatch
         yield return new WaitForSeconds(0.3f);
         if (_gameplayScreen == null) yield break;
 
+        // A run at its very start opens with your hero in their skin (the first announcement below says it).
+        LoadoutLooks.OnEnterGameplay();
+
         // Primer refresh
         _gameplayScreen.RefreshNavigator();
         Plugin.Logger.LogInfo($"DelayedInitialize: First refresh, hasContent={_gameplayScreen.HasContent()}");
@@ -160,7 +163,9 @@ public static class ReplayStateEnterPatch
         yield return new WaitForSeconds(0.3f);
 
         var screen = GameplayPatch.GetGameplayScreen();
-        if (screen != null)
+        // Only if the post-fight screen is still open: leaving it within this delay must not switch the mod back
+        // into post-fight mode in the shop (that left it stuck and broke the next fight's Continue).
+        if (screen != null && StateChangePatch.IsGameInReplayState())
         {
             // OnReplayStateChanged ya anuncia el mensaje, no duplicar
             screen.OnReplayStateChanged(true);

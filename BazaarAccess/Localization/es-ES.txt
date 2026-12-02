@@ -339,6 +339,8 @@ nav.action.reroll_hint = R para renovar ({0} de oro)
 nav.action.none_available = No hay acciones disponibles
 nav.wins.one = {0} victoria
 nav.wins.other = {0} victorias
+nav.day_hour = Día {0}, hora {1}
+nav.day_start = Día {0}, inicio del día
 nav.item.no_size_info = Sin información de tamaño
 nav.item.size_info = {0}: tamaño {1} ({2})
 
@@ -442,7 +444,7 @@ action.no.item.selected = No hay ningún objeto seleccionado
 action.not.at.pedestal = No estás en un altar
 action.no.property.info = No hay información de propiedades disponible
 action.properties.list = Propiedades de {0}: {1}
-action.help.text = Izquierda/Derecha: navegar objetos. Arriba/Abajo: leer detalles. Tab: cambiar de sección. Espacio: abrir o cerrar el alijo. G: ir al alijo. B: tablero. V: héroe. C: opciones. F: oponente. X: inspeccionar. I: propiedades. W: victorias. Enter: seleccionar, o abrir un menú en objetos de la tienda y del tablero. E: salir. R: renovar. En el menú de acciones: S vender, U mejorar, M mover, flechas reordenar. Ctrl+flechas: lectura de detalles. Punto/coma: mensajes.
+action.help.text = Izquierda/Derecha: navegar objetos. Arriba/Abajo: leer detalles. Tab: cambiar de sección. Espacio: abrir o cerrar el alijo. G: ir al alijo. B: tablero. V: héroe. C: opciones. F: oponente. X: inspeccionar. I: propiedades. W: victorias. D: día y hora. Enter: seleccionar, o abrir un menú en objetos de la tienda y del tablero. E: salir. R: renovar. En el menú de acciones: S vender, U mejorar, M mover, flechas reordenar. Ctrl+flechas: lectura de detalles. Punto/coma: mensajes.
 action.exited.enemy.view = Has salido de la vista del oponente
 action.nothing.selected = No hay nada seleccionado
 action.nothing.to.inspect = No hay nada que inspeccionar

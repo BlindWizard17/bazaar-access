@@ -177,6 +177,16 @@ public static class AccessibilityMgr
     {
         if (key == AccessibleKey.None) return;
 
+        // Which key, and where it went, for tracing a reported bug in the log.
+        if (Plugin.LogKeysAndSpeech != null && Plugin.LogKeysAndSpeech.Value)
+        {
+            object target = (object)GetFocusedUI() ?? _currentScreen;
+            string where = target?.GetType().Name ?? "nothing";
+            if (target is Gameplay.GameplayScreen)
+                where += $", {Patches.StateChangePatch.GetCurrentRunState()}{(Patches.StateChangePatch.IsGameInReplayState() ? " (after the fight)" : "")}";
+            Plugin.Logger.LogInfo($"KEY: {key} -> {where}");
+        }
+
         // Tecla de ayuda global
         if (key == AccessibleKey.Help)
         {

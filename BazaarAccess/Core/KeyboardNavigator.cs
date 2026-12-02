@@ -209,6 +209,10 @@ public class KeyboardNavigator : MonoBehaviour
             case KeyCode.W:
                 return AccessibleKey.WinsInfo;
 
+            // Day and hour of the run
+            case KeyCode.D:
+                return AccessibleKey.DayInfo;
+
             // Fast navigation
             case KeyCode.Home:
                 return AccessibleKey.Home;

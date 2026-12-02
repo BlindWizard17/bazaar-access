@@ -7,6 +7,7 @@ using BazaarGameClient.Domain.Models.Cards;
 using BazaarGameShared.Domain.Cards.Encounter.Combat;
 using BazaarGameShared.Domain.Core.Types;
 using TheBazaar;
+using TheBazaar.AppFramework;
 
 namespace BazaarAccess.Gameplay.CardReading;
 
@@ -211,6 +212,13 @@ internal static class EncounterReader
             if (heroProp != null)
             {
                 var value = heroProp.GetValue(pvpOpponent);
+                // The game's display name: the enum's own names are internal ("Hero8" is The Dragons).
+                if (value is EHero hero)
+                {
+                    if (hero == EHero.Common) return null;
+                    string display = Services.Get<HeroManager>()?.GetHeroName(hero);
+                    if (!string.IsNullOrEmpty(display)) return TextHelper.CleanText(display);
+                }
                 if (value != null)
                 {
                     string heroName = value.ToString();

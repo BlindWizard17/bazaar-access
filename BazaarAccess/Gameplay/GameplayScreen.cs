@@ -50,6 +50,7 @@ public class GameplayScreen : IAccessibleScreen
 
     public void HandleInput(AccessibleKey key)
     {
+        SyncReplayWithGame();
         _navigator.SyncVisualRecapState();
 
         if (_itemInspect.IsActive)
@@ -337,6 +338,11 @@ public class GameplayScreen : IAccessibleScreen
             // W - Wins info
             case AccessibleKey.WinsInfo:
                 _navigator.AnnounceWins();
+                break;
+
+            // D - Day and hour
+            case AccessibleKey.DayInfo:
+                _navigator.AnnounceDayHour();
                 break;
 
             // Ctrl+M - Toggle combat announcement mode
@@ -1158,6 +1164,20 @@ public class GameplayScreen : IAccessibleScreen
     }
 
     private bool _inReplayState;
+
+    /// <summary>
+    /// Before each key: if the mod's idea of the post-fight screen disagrees with the game's (an event came late or
+    /// was missed), follow the game, so Enter always continues from a fight and never reads stats instead.
+    /// </summary>
+    private void SyncReplayWithGame()
+    {
+        bool gameInReplay = StateChangePatch.IsGameInReplayState();
+        if (gameInReplay == _inReplayState && gameInReplay == _navigator.IsInReplayMode) return;
+
+        Plugin.Logger.LogWarning($"Post-fight mode out of step (game {gameInReplay}, screen {_inReplayState}, navigator {_navigator.IsInReplayMode}); following the game");
+        _inReplayState = !gameInReplay;
+        OnReplayStateChanged(gameInReplay);
+    }
 
     /// <summary>
     /// Llamado cuando entramos/salimos del ReplayState (post-combat).
