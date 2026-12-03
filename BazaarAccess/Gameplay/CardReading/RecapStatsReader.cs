@@ -50,7 +50,8 @@ internal static class RecapStatsReader
     {
         try
         {
-            return Singleton<BoardManager>.Instance?.IsRecapViewOpen == true;
+            // Only on the post-fight screen: the game's flag can stay on after the fight (see GameplayScreen.ExitFromRecap).
+            return Singleton<BoardManager>.Instance?.IsRecapViewOpen == true && Patches.StateChangePatch.IsGameInReplayState();
         }
         catch
         {

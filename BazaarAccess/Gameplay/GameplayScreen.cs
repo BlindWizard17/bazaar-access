@@ -1260,12 +1260,15 @@ public class GameplayScreen : IAccessibleScreen
                 // Recap hover tooltips can persist into the end-of-run victory/defeat screen unless we clear them first.
                 ClearAllTooltips();
 
-                if (_navigator.IsInRecapMode)
+                TolkWrapper.Speak(Loc.T("action.continuing"));
+
+                if (Singleton<BoardManager>.Instance?.IsRecapViewOpen == true)
                 {
-                    HideNativeRecapView();
+                    // Leave the recap the way its own Exit button does, once its opening animation is done.
+                    Plugin.Instance.StartCoroutine(ExitFromRecap(currentState, exitMethod));
+                    return;
                 }
 
-                TolkWrapper.Speak(Loc.T("action.continuing"));
                 exitMethod.Invoke(currentState, null);
                 // NO llamar a SetReplayMode(false) aquí - OnReplayStateChanged lo hará cuando el estado cambie
             }
@@ -1361,16 +1364,36 @@ public class GameplayScreen : IAccessibleScreen
                 return;
             }
 
-            HideNativeRecapView();
-
-            var recapBackMethod = replayStateType.GetMethod("RecapBack");
-            recapBackMethod?.Invoke(currentState, null);
-            Plugin.Instance.StartCoroutine(WaitForRecapVisibility(false, Loc.T("action.recap.exited")));
+            Plugin.Instance.StartCoroutine(RecapBackWhenReady(currentState, replayStateType.GetMethod("RecapBack")));
         }
         catch (System.Exception ex)
         {
             Plugin.Logger.LogError($"TriggerReplayRecapBack error: {ex.Message}");
         }
+    }
+
+    // The game ignores closing the recap while its board is still flipping, so wait for the flip first.
+    private System.Collections.IEnumerator RecapBackWhenReady(object replayState, MethodInfo recapBackMethod)
+    {
+        var boardManager = Singleton<BoardManager>.Instance;
+        float waited = 0f;
+        while (boardManager != null && boardManager.StorageMoving && waited < 3f)
+        {
+            yield return new WaitForSeconds(0.1f);
+            waited += 0.1f;
+        }
+        if (!StateChangePatch.IsGameInReplayState()) yield break;
+
+        try
+        {
+            HideNativeRecapView();
+            recapBackMethod?.Invoke(replayState, null);
+        }
+        catch (System.Exception ex)
+        {
+            Plugin.Logger.LogError($"RecapBackWhenReady error: {ex.Message}");
+        }
+        yield return WaitForRecapVisibility(false, Loc.T("action.recap.exited"));
     }
 
     private static void ShowNativeRecapView()
@@ -1391,6 +1414,43 @@ public class GameplayScreen : IAccessibleScreen
         catch (System.Exception ex)
         {
             Plugin.Logger.LogError($"ShowNativeRecapView error: {ex.Message}");
+        }
+    }
+
+    /// <summary>
+    /// Continue from the recap. The game ignores closing the recap while its board is still flipping (just after E),
+    /// which left its "recap open" flag on for the rest of the run, so wait for the flip, then do what the recap's
+    /// own Exit button does: close the recap, put away its buttons, and leave the post-fight screen.
+    /// </summary>
+    private System.Collections.IEnumerator ExitFromRecap(object replayState, MethodInfo exitMethod)
+    {
+        var boardManager = Singleton<BoardManager>.Instance;
+        float waited = 0f;
+        while (boardManager != null && boardManager.StorageMoving && waited < 3f)
+        {
+            yield return new WaitForSeconds(0.1f);
+            waited += 0.1f;
+        }
+
+        try
+        {
+            if (!StateChangePatch.IsGameInReplayState()) yield break; // already left
+
+            var exitButton = boardManager?.GetType().GetMethod("OnBoardRecapReplayButtonsOnExitClicked", BindingFlags.Instance | BindingFlags.NonPublic);
+            if (exitButton != null)
+            {
+                exitButton.Invoke(boardManager, null);
+            }
+            else
+            {
+                HideNativeRecapView();
+                exitMethod.Invoke(replayState, null);
+            }
+            Plugin.Logger.LogInfo($"Left the recap after waiting {waited:F1}s; recap still open: {boardManager?.IsRecapViewOpen}");
+        }
+        catch (System.Exception ex)
+        {
+            Plugin.Logger.LogError($"ExitFromRecap error: {ex.Message}");
         }
     }
 
