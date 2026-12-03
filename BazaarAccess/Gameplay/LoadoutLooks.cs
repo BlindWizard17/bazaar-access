@@ -178,27 +178,41 @@ public static class LoadoutLooks
         try
         {
             var opponent = Data.SimPvpOpponent;
-            var loadout = opponent?.PlayerLoadout;
+            if (opponent == null) return null;
+            var loadout = opponent.PlayerLoadout;
             var map = CollectionManager._opponentCollectibles;
-            if (loadout == null || map == null) return null;
+            var manager = Services.Get<CollectionManager>();
+            EHero? heroValue = OpponentHero(opponent);
+            string hero = heroValue?.ToString();
+            Plugin.Logger.LogInfo($"LoadoutLooks.Opponent: hero {hero}, board id '{loadout?.boardId}', {loadout?.heroSkinIds?.Length ?? 0} skin ids, {map?.Count ?? 0} known cosmetics");
 
             var parts = new List<string>();
-            string hero = OpponentHero(opponent);
 
-            // Their skin for the hero they are playing: the loadout lists one per hero.
-            if (loadout.heroSkinIds != null)
+            // Their skin for the hero they are playing: the loadout lists one per hero. Ids are empty for a player
+            // still on the defaults, as the game falls back to them too (CollectionManager.GetEquippedHeroSkin).
+            Look skin = null;
+            if (loadout?.heroSkinIds != null && map != null)
             {
                 foreach (var instanceId in loadout.heroSkinIds)
                 {
                     var c = Collectible(map, instanceId);
                     if (c == null || (hero != null && !string.Equals(c.HeroId, hero, StringComparison.OrdinalIgnoreCase))) continue;
-                    parts.Add(OpponentLine(c, BazaarInventoryTypes.ECollectionType.HeroSkins, mode));
+                    skin = OpponentLook(c, BazaarInventoryTypes.ECollectionType.HeroSkins);
                     break;
                 }
             }
+            if (skin == null && heroValue.HasValue && manager != null)
+            {
+                skin = DefaultLook(manager, BazaarInventoryTypes.ECollectionType.HeroSkins, heroValue.Value);
+                if (skin != null) skin.Name = Loc.T("looks.default_skin", HeroName(heroValue.Value));
+            }
+            if (skin != null) parts.Add(skin.Line(mode).TrimEnd('.', ' '));
 
-            var board = Collectible(map, loadout.boardId);
-            if (board != null) parts.Add(OpponentLine(board, BazaarInventoryTypes.ECollectionType.Boards, mode));
+            var boardItem = map != null ? Collectible(map, loadout?.boardId) : null;
+            var board = boardItem != null
+                ? OpponentLook(boardItem, BazaarInventoryTypes.ECollectionType.Boards)
+                : manager != null ? DefaultLook(manager, BazaarInventoryTypes.ECollectionType.Boards, EHero.Common) : null;
+            if (board != null) parts.Add(board.Line(mode).TrimEnd('.', ' '));
 
             if (parts.Count == 0) return null;
             string name = string.IsNullOrEmpty(opponent.Name) ? Loc.T("patch.combat.enemy_fallback") : opponent.Name;
@@ -211,17 +225,32 @@ public static class LoadoutLooks
         }
     }
 
-    private static string OpponentLine(BazaarGameShared.Domain.Collectibles.TCollectible c,
-        BazaarInventoryTypes.ECollectionType type, DescriptionMode mode)
+    private static Look OpponentLook(BazaarGameShared.Domain.Collectibles.TCollectible c, BazaarInventoryTypes.ECollectionType type)
     {
-        var look = new Look
+        return new Look
         {
             Category = Screens.CollectionScreen.GetCategoryName(type),
             Name = TextHelper.CleanText(string.IsNullOrEmpty(c.Name) ? c.InternalName : c.Name),
             Id = c.Id.ToString("N"),
             Type = type.ToString(),
         };
-        return look.Line(mode);
+    }
+
+    // The game's default for a kind of cosmetic (the hero's own skin, the standard board): its id is the asset's name,
+    // which is how the defaults are keyed in the descriptions file.
+    private static Look DefaultLook(CollectionManager manager, BazaarInventoryTypes.ECollectionType type, EHero hero)
+    {
+        var item = manager.GetDefaultCollectibleSaleItem(type, hero);
+        if (string.IsNullOrEmpty(item.Name) && string.IsNullOrEmpty(item.CollectionItemID)) return null;
+        string name = string.IsNullOrEmpty(item.Name) ? null : TextHelper.CleanText(item.Name);
+        return new Look
+        {
+            Category = Screens.CollectionScreen.GetCategoryName(type),
+            Name = name ?? Loc.T("screen.collection.item_unknown"),
+            LookupName = name,
+            Id = item.CollectionItemID,
+            Type = type.ToString(),
+        };
     }
 
     private static BazaarGameShared.Domain.Collectibles.TCollectible Collectible(Dictionary<string, string> map, string instanceId)
@@ -231,10 +260,9 @@ public static class LoadoutLooks
     }
 
     // SimPvpOpponent.Hero is read by reflection, as the encounter reader does.
-    private static string OpponentHero(object opponent)
+    private static EHero? OpponentHero(object opponent)
     {
         var value = opponent?.GetType().GetProperty("Hero", BindingFlags.Public | BindingFlags.Instance)?.GetValue(opponent);
-        string hero = value?.ToString();
-        return string.IsNullOrEmpty(hero) || hero == "Common" ? null : hero;
+        return value is EHero hero && hero != EHero.Common ? hero : (EHero?)null;
     }
 }
